@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoxAI - Navigation & Help</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --neon-blue: #00FFFF;
+            --purple-magenta: #9D4EDD;
+            --deep-navy: #0F172A;
+            --dark-slate: #1E293B;
+            --white: #F8FAFC;
+            --cyan-glow: #22D3EE;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+            --neon-glow: 0 0 10px rgba(0, 255, 255, 0.7), 0 0 20px rgba(0, 255, 255, 0.5), 0 0 30px rgba(0, 255, 255, 0.3);
+            --magenta-glow: 0 0 10px rgba(157, 78, 221, 0.7), 0 0 20px rgba(157, 78, 221, 0.5);
+        }
+
+        /* Light theme variables */
+        .light-theme {
+            --neon-blue: #4A90E2;
+            --purple-magenta: #8B5FBF;
+            --deep-navy: #E8F4FF;
+            --dark-slate: #FFFFFF;
+            --white: #2D3748;
+            --cyan-glow: #38B2AC;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --neon-glow: 0 0 10px rgba(74, 144, 226, 0.3), 0 0 20px rgba(74, 144, 226, 0.2);
+            --magenta-glow: 0 0 10px rgba(139, 95, 191, 0.3), 0 0 20px rgba(139, 95, 191, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--deep-navy);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: all 0.3s ease;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, var(--dark-slate), var(--deep-navy));
+            color: var(--white);
+            padding: 20px 0;
+            transition: all 0.3s ease;
+            box-shadow: var(--card-shadow);
+            z-index: 10;
+            border-right: 1px solid rgba(0, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .light-theme .sidebar {
+            border-right: 1px solid rgba(74, 144, 226, 0.2);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            padding: 0 20px 20px;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .light-theme .logo {
+            border-bottom: 1px solid rgba(74, 144, 226, 0.2);
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            margin-left: 10px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--purple-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: var(--neon-glow);
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+            filter: drop-shadow(0 0 5px var(--neon-blue));
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 0 15px;
+        }
+
+        .nav-links li {
+            margin-bottom: 10px;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: rgba(0, 255, 255, 0.1);
+            box-shadow: var(--neon-glow);
+        }
+
+        .light-theme .nav-links a:hover, .light-theme .nav-links a.active {
+            background-color: rgba(74, 144, 226, 0.1);
+        }
+
+        .nav-links i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+            filter: drop-shadow(0 0 3px var(--neon-blue));
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            background: radial-gradient(circle at top right, rgba(0, 255, 255, 0.05), transparent 50%),
+                        radial-gradient(circle at bottom left, rgba(157, 78, 221, 0.05), transparent 50%);
+        }
+
+        .light-theme .main-content {
+            background: radial-gradient(circle at top right, rgba(74, 144, 226, 0.05), transparent 50%),
+                        radial-gradient(circle at bottom left, rgba(139, 95, 191, 0.05), transparent 50%);
+        }
+
+        /* Header Styles */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--card-shadow);
+            z-index: 5;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+        }
+
+        .light-theme .header {
+            background-color: rgba(255, 255, 255, 0.8);
+            border-bottom: 1px solid rgba(74, 144, 226, 0.2);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .theme-toggle {
+            display: flex;
+            background-color: rgba(0, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 5px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .light-theme .theme-toggle {
+            background-color: rgba(74, 144, 226, 0.1);
+            border: 1px solid rgba(74, 144, 226, 0.2);
+        }
+
+        .theme-btn {
+            padding: 6px 15px;
+            border: none;
+            background: transparent;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            color: var(--white);
+        }
+
+        .theme-btn.active {
+            background-color: rgba(0, 255, 255, 0.2);
+            box-shadow: var(--neon-glow);
+        }
+
+        .light-theme .theme-btn.active {
+            background-color: rgba(74, 144, 226, 0.2);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--white);
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 0 3px var(--neon-blue));
+        }
+
+        .icon-btn:hover {
+            background-color: rgba(0, 255, 255, 0.1);
+        }
+
+        .light-theme .icon-btn:hover {
+            background-color: rgba(74, 144, 226, 0.1);
+        }
+
+        .icon-btn.active {
+            background-color: var(--neon-blue);
+            color: var(--deep-navy);
+            box-shadow: var(--neon-glow);
+        }
+
+        .light-theme .icon-btn.active {
+            background-color: var(--neon-blue);
+            color: var(--deep-navy);
+        }
+
+        /* Content Area */
+        .content {
+            padding: 30px;
+            flex: 1;
+        }
+
+        /* Page Title */
+        .page-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+            background: linear-gradient(90deg, var(--neon-blue), var(--purple-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .light-theme .page-title {
+            text-shadow: 0 0 10px rgba(74, 144, 226, 0.3);
+        }
+
+        /* Help Sections */
+        .help-sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .section-card {
+            background-color: var(--dark-slate);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .light-theme .section-card {
+            border: 1px solid rgba(74, 144, 226, 0.1);
+        }
+
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--purple-magenta));
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--purple-magenta));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.5rem;
+            box-shadow: var(--neon-glow);
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+        }
+
+        .light-theme .section-title {
+            text-shadow: 0 0 5px rgba(74, 144, 226, 0.2);
+        }
+
+        /* Feature Cards */
+        .feature-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--dark-slate);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .light-theme .feature-card {
+            border: 1px solid rgba(74, 144, 226, 0.1);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--purple-magenta));
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--neon-glow);
+            border-color: rgba(0, 255, 255, 0.3);
+        }
+
+        .light-theme .feature-card:hover {
+            border-color: rgba(74, 144, 226, 0.3);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--purple-magenta));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            box-shadow: var(--neon-glow);
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .feature-description {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .light-theme .feature-description {
+            color: rgba(45, 55, 72, 0.7);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin-bottom: 30px;
+        }
+
+        .faq-item {
+            background-color: var(--dark-slate);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .light-theme .faq-item {
+            border: 1px solid rgba(74, 144, 226, 0.1);
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background-color: rgba(0, 255, 255, 0.05);
+        }
+
+        .light-theme .faq-question:hover {
+            background-color: rgba(74, 144, 226, 0.05);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .light-theme .faq-answer {
+            color: rgba(45, 55, 72, 0.7);
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 20px 20px;
+            max-height: 500px;
+        }
+
+        .faq-item.active .faq-question {
+            background-color: rgba(0, 255, 255, 0.1);
+        }
+
+        .light-theme .faq-item.active .faq-question {
+            background-color: rgba(74, 144, 226, 0.1);
+        }
+
+        .faq-toggle {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(157, 78, 221, 0.1));
+            color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .light-theme .contact-section {
+            background: linear-gradient(135deg, rgba(74, 144, 226, 0.1), rgba(139, 95, 191, 0.1));
+            border: 1px solid rgba(74, 144, 226, 0.2);
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 255, 255, 0.1) 0%, rgba(0, 255, 255, 0) 70%);
+            animation: pulse 8s infinite linear;
+        }
+
+        .light-theme .contact-section::before {
+            background: radial-gradient(circle, rgba(74, 144, 226, 0.1) 0%, rgba(74, 144, 226, 0) 70%);
+        }
+
+        @keyframes pulse {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .contact-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        .light-theme .contact-title {
+            text-shadow: 0 0 10px rgba(74, 144, 226, 0.3);
+        }
+
+        .contact-description {
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .contact-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .contact-option {
+            background-color: rgba(0, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .light-theme .contact-option {
+            background-color: rgba(74, 144, 226, 0.1);
+            border: 1px solid rgba(74, 144, 226, 0.2);
+        }
+
+        .contact-option:hover {
+            background-color: rgba(0, 255, 255, 0.2);
+            box-shadow: var(--neon-glow);
+        }
+
+        .light-theme .contact-option:hover {
+            background-color: rgba(74, 144, 226, 0.2);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 5px var(--neon-blue));
+        }
+
+        .contact-option-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .contact-option-description {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 15px;
+        }
+
+        .contact-btn {
+            background: linear-gradient(90deg, var(--neon-blue), var(--purple-magenta));
+            color: var(--deep-navy);
+            border: none;
+            border-radius: 20px;
+            padding: 8px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            box-shadow: var(--neon-glow);
+        }
+
+        .contact-btn:hover {
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.7), 0 0 25px rgba(0, 255, 255, 0.5);
+        }
+
+        .light-theme .contact-btn:hover {
+            box-shadow: 0 0 15px rgba(74, 144, 226, 0.5), 0 0 25px rgba(74, 144, 226, 0.3);
+        }
+
+        /* Footer Styles */
+        .footer {
+            background-color: var(--dark-slate);
+            padding: 30px;
+            margin-top: auto;
+            border-top: 1px solid rgba(0, 255, 255, 0.1);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .light-theme .footer {
+            border-top: 1px solid rgba(74, 144, 226, 0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo h2 {
+            font-size: 1.5rem;
+            margin-left: 10px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--purple-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: var(--neon-glow);
+        }
+
+        .footer-logo-icon {
+            font-size: 1.8rem;
+            filter: drop-shadow(0 0 5px var(--neon-blue));
+        }
+
+        .footer-description {
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 300px;
+        }
+
+        .light-theme .footer-description {
+            color: rgba(45, 55, 72, 0.7);
+        }
+
+        .footer-heading {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+        }
+
+        .light-theme .footer-heading {
+            text-shadow: 0 0 5px rgba(74, 144, 226, 0.2);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .light-theme .footer-links a {
+            color: rgba(45, 55, 72, 0.7);
+        }
+
+        .footer-links a:hover {
+            color: var(--neon-blue);
+            text-shadow: 0 0 5px var(--neon-blue);
+        }
+
+        .footer-links i {
+            margin-right: 8px;
+            font-size: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(0, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .light-theme .social-link {
+            background-color: rgba(74, 144, 226, 0.1);
+            border: 1px solid rgba(74, 144, 226, 0.2);
+        }
+
+        .social-link:hover {
+            background-color: var(--neon-blue);
+            color: var(--deep-navy);
+            box-shadow: var(--neon-glow);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .light-theme .footer-bottom {
+            border-top: 1px solid rgba(74, 144, 226, 0.1);
+            color: rgba(45, 55, 72, 0.7);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .help-sections {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+            }
+            
+            .nav-links {
+                display: flex;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            
+            .nav-links li {
+                margin-bottom: 0;
+                margin-right: 10px;
+            }
+            
+            .nav-links a {
+                white-space: nowrap;
+            }
+            
+            .feature-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .header {
+                padding: 15px 20px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .feature-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-right {
+                gap: 10px;
+            }
+            
+            .contact-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .light-theme ::-webkit-scrollbar-track {
+            background: rgba(74, 144, 226, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--neon-blue), var(--purple-magenta));
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(var(--cyan-glow), var(--purple-magenta));
+        }
+
+        /* Notification Badge */
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #FF4757;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .notification-container {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🎙️</div>
+                <h1>ArticuLearn</h1>
+            </div>
+                   <ul class="nav-links">
+                <li><a href="gen.html"><i>📊</i> <span class="english">Dashboard</span><span class="hindi"
+                            style="display: none;">डैशबोर्ड</span></a></li>
+                <li><a href="conversation.html" target="_blank"><i>💬</i> <span
+                            class="english">Conversations</span><span class="hindi"
+                            style="display: none;">वार्तालाप</span></a></li>
+                <li><a href="pronounciation.html" class="active"><i>🔊</i> <span class="english">Pronunciation</span><span class="hindi"
+                            style="display: none;">उच्चारण</span></a></li>
+                <li><a href="progress.html"><i>📈</i> <span class="english">Progress Reports</span><span class="hindi"
+                            style="display: none;">प्रगति रिपोर्ट</span></a></li>
+                <li><a href="game.html"><i>🎯</i> <span class="english">Voice Exercises</span><span class="hindi"
+                            style="display: none;">आवाज अभ्यास</span></a></li>
+                <li><a href="help.html"><i>🧭</i> <span class="english">Navigation / Help</span><span class="hindi"
+                            style="display: none;">नेविगेशन / सहायता</span></a></li>
+                <li><a href="setting.html"><i>⚙</i> <span class="english">Settings</span><span class="hindi"
+                            style="display: none;">सेटिंग्स</span></a></li>
+                <li><a href="home1.html"><i>🚪</i> <span class="english">Logout</span><span class="hindi"
+                            style="display: none;">लॉग आउट</span></a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div></div> <!-- Empty div for spacing -->
+                <div class="header-right">
+                    <div class="theme-toggle">
+                        <button class="theme-btn active" onclick="toggleTheme('dark')"><i class="fas fa-moon"></i></button>
+                        <button class="theme-btn" onclick="toggleTheme('light')"><i class="fas fa-sun"></i></button>
+                    </div>
+                    <div class="header-icons">
+                        <div class="notification-container">
+                            <button class="icon-btn"><i class="fas fa-bell"></i></button>
+                            <span class="notification-badge">3</span>
+                        </div>
+                        <a href="setting.html" class="icon-btn"><i class="fas fa-user"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content">
+                <!-- Page Title -->
+                <h1 class="page-title">Navigator & Help Center</h1>
+
+                <!-- Help Sections -->
+                <div class="help-sections">
+                    <!-- Getting Started Section -->
+                    <div class="section-card">
+                        <div class="section-header">
+                            <div class="section-icon"><i class="fas fa-rocket"></i></div>
+                            <h2 class="section-title">Getting Started</h2>
+                        </div>
+                        <p>Welcome to ArticuLearn! Here's how to make the most of your AI voice assistant:</p>
+                        <ul style="margin-top: 15px; padding-left: 20px;">
+                            <li style="margin-bottom: 10px;">Complete your profile setup for personalized recommendations</li>
+                            <li style="margin-bottom: 10px;">Try the pronunciation exercises to calibrate your voice</li>
+                            <li style="margin-bottom: 10px;">Set your learning goals in the settings section</li>
+                            <li style="margin-bottom: 10px;">Explore different conversation topics to practice speaking</li>
+                        </ul>
+                    </div>
+
+                    <!-- Navigation Guide Section -->
+                    <div class="section-card">
+                        <div class="section-header">
+                            <div class="section-icon"><i class="fas fa-compass"></i></div>
+                            <h2 class="section-title">Navigation Guide</h2>
+                        </div>
+                        <p>Find your way around ArticuLearn with this navigation guide:</p>
+                        <ul style="margin-top: 15px; padding-left: 20px;">
+                            <li style="margin-bottom: 10px;"><strong>Dashboard:</strong> Overview of your progress and quick access to features</li>
+                            <li style="margin-bottom: 10px;"><strong>Conversations:</strong> Practice speaking with AI on various topics</li>
+                            <li style="margin-bottom: 10px;"><strong>Pronunciation:</strong> Exercises to improve your accent and clarity</li>
+                            <li style="margin-bottom: 10px;"><strong>Progress Reports:</strong> Track your improvement over time</li>
+                            <li style="margin-bottom: 10px;"><strong>Voice Exercises:</strong> Targeted drills for specific speaking skills</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Feature Cards -->
+                <h2 style="margin-bottom: 20px; text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);">Key Features</h2>
+                <div class="feature-cards">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-microphone-alt"></i></div>
+                        <h3 class="feature-title">Pronunciation Analysis</h3>
+                        <p class="feature-description">Get real-time feedback on your pronunciation and accent with advanced AI analysis.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-comments"></i></div>
+                        <h3 class="feature-title">Conversation Practice</h3>
+                        <p class="feature-description">Engage in natural conversations with AI on various topics to improve fluency.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3 class="feature-title">Progress Tracking</h3>
+                        <p class="feature-description">Monitor your improvement with detailed analytics and personalized insights.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-bullseye"></i></div>
+                        <h3 class="feature-title">Targeted Exercises</h3>
+                        <p class="feature-description">Practice specific sounds and speech patterns with customized exercises.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Section -->
+                <div class="faq-section">
+                    <h2 style="margin-bottom: 20px; text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);">Frequently Asked Questions</h2>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>How does ArticuLearn analyze my pronunciation?</span>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <span>ArticuLearn uses advanced speech recognition and machine learning algorithms to analyze your pronunciation. It compares your speech patterns to native speaker models and provides detailed feedback on specific sounds, intonation, and rhythm.</span>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Can I use ArticuLearn on my mobile device?</span>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <span>Yes! ArticuLearn is fully responsive and works on all devices including smartphones and tablets. For the best experience, we recommend using Chrome or Safari browsers.</span>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>How often should I practice to see improvement?</span>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <span>Consistency is key. We recommend practicing for at least 15-20 minutes daily. Regular practice helps reinforce learning and accelerates improvement in pronunciation and fluency.</span>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Is my conversation data private and secure?</span>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <span>Absolutely. We take your privacy seriously. All conversations are encrypted and we never share your personal data with third parties. You can review our privacy policy for more details.</span>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>What if I'm having technical issues?</span>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <span>If you're experiencing technical issues, first try refreshing the page and checking your internet connection. If problems persist, contact our support team through the contact options below.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Section -->
+                <div class="contact-section">
+                    <h2 class="contact-title">Need More Help?</h2>
+                    <p class="contact-description">Our support team is here to assist you with any questions or issues.</p>
+                    
+                    <div class="contact-options">
+                        <div class="contact-option">
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <h3 class="contact-option-title">Email Support</h3>
+                            <p class="contact-option-description">Send us an email and we'll respond within 24 hours.</p>
+                            <button class="contact-btn" id="email-btn">Send Email</button>
+                        </div>
+                        
+                        <div class="contact-option">
+                            <div class="contact-icon"><i class="fas fa-comments"></i></div>
+                            <h3 class="contact-option-title">Live Chat</h3>
+                            <p class="contact-option-description">Chat with our support team in real-time during business hours.</p>
+                            <button class="contact-btn" id="chat-btn">Start Chat</button>
+                        </div>
+                        
+                        <div class="contact-option">
+                            <div class="contact-icon"><i class="fas fa-book"></i></div>
+                            <h3 class="contact-option-title">Knowledge Base</h3>
+                            <p class="contact-option-description">Browse our comprehensive documentation and tutorials.</p>
+                            <button class="contact-btn" id="docs-btn">Browse Docs</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <div class="footer-logo">
+                            <div class="footer-logo-icon">🎙️</div>
+                            <h2>ArticuLearn</h2>
+                        </div>
+                        <p class="footer-description">
+                            ArticuLearn is an advanced AI voice assistant designed to help improve your pronunciation, 
+                            voice clarity, and communication skills through personalized exercises and real-time feedback.
+                        </p>
+                        <div class="social-links">
+                            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-section">
+                        <h3 class="footer-heading">Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="gen.html"><i class="fas fa-home"></i> Home</a></li>
+                            <li><a href="gen.html"><i class="fas fa-chart-bar"></i> Dashboard</a></li>
+                            <li><a href="conversation.html"><i class="fas fa-comments"></i> Conversations</a></li>
+                            <li><a href="pronounciation.html"><i class="fas fa-microphone"></i> Pronunciation</a></li>
+                            <li><a href="progress.html"><i class="fas fa-chart-line"></i> Progress Reports</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3 class="footer-heading">Resources</h3>
+                        <ul class="footer-links">
+                            <li><a href="#"><i class="fas fa-book"></i> Documentation</a></li>
+                            <li><a href="#"><i class="fas fa-graduation-cap"></i> Tutorials</a></li>
+                            <li><a href="#"><i class="fas fa-code"></i> API</a></li>
+                            <li><a href="#"><i class="fas fa-headset"></i> Support</a></li>
+                            <li><a href="#"><i class="fas fa-blog"></i> Blog</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3 class="footer-heading">Legal</h3>
+                        <ul class="footer-links">
+                            <li><a href="#"><i class="fas fa-file-contract"></i> Privacy Policy</a></li>
+                            <li><a href="#"><i class="fas fa-file-alt"></i> Terms of Service</a></li>
+                            <li><a href="#"><i class="fas fa-shield-alt"></i> Security</a></li>
+                            <li><a href="#"><i class="fas fa-balance-scale"></i> Compliance</a></li>
+                            <li><a href="#"><i class="fas fa-cookie"></i> Cookie Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 ArticuLearn. All rights reserved. | Designed with ❤️ for better communication</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle Function
+        function toggleTheme(theme) {
+            const body = document.body;
+            const darkBtn = document.querySelector('.theme-toggle .theme-btn:nth-child(1)');
+            const lightBtn = document.querySelector('.theme-toggle .theme-btn:nth-child(2)');
+            
+            if (theme === 'light') {
+                body.classList.add('light-theme');
+                darkBtn.classList.remove('active');
+                lightBtn.classList.add('active');
+            } else {
+                body.classList.remove('light-theme');
+                darkBtn.classList.add('active');
+                lightBtn.classList.remove('active');
+            }
+        }
+
+        // FAQ Toggle Functionality
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                // Close all other FAQ items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+
+        // Add glowing effect to active elements periodically
+        setInterval(() => {
+            const glowingElements = document.querySelectorAll('.feature-card, .contact-option');
+            glowingElements.forEach(el => {
+                if (Math.random() > 0.7) {
+                    el.style.boxShadow = '0 0 15px rgba(0, 255, 255, 0.5)';
+                    setTimeout(() => {
+                        el.style.boxShadow = '';
+                    }, 1000);
+                }
+            });
+        }, 3000);
+
+        // Contact button functionality
+        document.getElementById('email-btn').addEventListener('click', function() {
+            alert('Email support feature would open here in a real implementation');
+        });
+
+        document.getElementById('chat-btn').addEventListener('click', function() {
+            alert('Live chat feature would open here in a real implementation');
+        });
+
+        document.getElementById('docs-btn').addEventListener('click', function() {
+            alert('Knowledge base would open here in a real implementation');
+        });
+    </script>
+</body>
+</html>

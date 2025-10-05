@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Articulearn - Login & Signup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00FFFF;
+            --purple-magenta: #9D4EDD;
+            --deep-navy: #0F172A;
+            --dark-slate: #1E293B;
+            --white: #F8FAFC;
+            --cyan-glow: #22D3EE;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+            --neon-glow: 0 0 10px rgba(0, 255, 255, 0.7), 0 0 20px rgba(0, 255, 255, 0.5), 0 0 30px rgba(0, 255, 255, 0.3);
+            --magenta-glow: 0 0 10px rgba(157, 78, 221, 0.7), 0 0 20px rgba(157, 78, 221, 0.5);
+        }
+
+        /* Light theme variables */
+        .light-theme {
+            --neon-blue: #4A90E2;
+            --purple-magenta: #8B5FBF;
+            --deep-navy: #E8F4FF;
+            --dark-slate: #FFFFFF;
+            --white: #2D3748;
+            --cyan-glow: #38B2AC;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --neon-glow: 0 0 10px rgba(74, 144, 226, 0.3), 0 0 20px rgba(74, 144, 226, 0.2);
+            --magenta-glow: 0 0 10px rgba(139, 95, 191, 0.3), 0 0 20px rgba(139, 95, 191, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--deep-navy);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            margin: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            filter: drop-shadow(0 0 5px var(--neon-blue));
+            margin-right: 10px;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            background: linear-gradient(90deg, var(--neon-blue), var(--purple-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: var(--neon-glow);
+        }
+
+        .tagline {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+        }
+
+        .light-theme .tagline {
+            color: rgba(45, 55, 72, 0.7);
+        }
+
+        .form-container {
+            background-color: var(--dark-slate);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .light-theme .form-container {
+            border: 1px solid rgba(74, 144, 226, 0.1);
+        }
+
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--purple-magenta));
+        }
+
+        .form-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            text-align: center;
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+        }
+
+        .light-theme .form-title {
+            text-shadow: 0 0 5px rgba(74, 144, 226, 0.2);
+        }
+
+        .form-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .light-theme .form-subtitle {
+            color: rgba(45, 55, 72, 0.7);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: rgba(0, 255, 255, 0.05);
+            color: var(--white);
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .light-theme .form-group input {
+            border: 1px solid rgba(74, 144, 226, 0.2);
+            background-color: rgba(74, 144, 226, 0.05);
+            color: var(--white);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .light-theme .form-group input::placeholder {
+            color: rgba(45, 55, 72, 0.5);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 0 2px rgba(0, 255, 255, 0.2);
+        }
+
+        .light-theme .form-group input:focus {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--purple-magenta));
+            color: var(--deep-navy);
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: var(--neon-glow);
+        }
+
+        .submit-btn:hover {
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.7), 0 0 25px rgba(0, 255, 255, 0.5);
+        }
+
+        .light-theme .submit-btn:hover {
+            box-shadow: 0 0 15px rgba(74, 144, 226, 0.5), 0 0 25px rgba(74, 144, 226, 0.3);
+        }
+
+        .switch-form {
+            text-align: center;
+            margin-top: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .light-theme .switch-form {
+            color: rgba(45, 55, 72, 0.7);
+        }
+
+        .switch-form a {
+            color: var(--neon-blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .switch-form a:hover {
+            text-shadow: 0 0 5px var(--neon-blue);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background-color: rgba(0, 255, 255, 0.2);
+        }
+
+        .light-theme .divider::before, .light-theme .divider::after {
+            background-color: rgba(74, 144, 226, 0.2);
+        }
+
+        .divider span {
+            padding: 0 15px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.8rem;
+        }
+
+        .light-theme .divider span {
+            color: rgba(45, 55, 72, 0.7);
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .quick-link {
+            padding: 12px;
+            background-color: rgba(0, 255, 255, 0.05);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+        }
+
+        .light-theme .quick-link {
+            background-color: rgba(74, 144, 226, 0.05);
+            border: 1px solid rgba(74, 144, 226, 0.1);
+        }
+
+        .quick-link:hover {
+            background-color: rgba(0, 255, 255, 0.1);
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+        }
+
+        .light-theme .quick-link:hover {
+            background-color: rgba(74, 144, 226, 0.1);
+            box-shadow: 0 0 10px rgba(74, 144, 226, 0.2);
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            background-color: rgba(0, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 5px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            z-index: 100;
+        }
+
+        .light-theme .theme-toggle {
+            background-color: rgba(74, 144, 226, 0.1);
+            border: 1px solid rgba(74, 144, 226, 0.2);
+        }
+
+        .theme-btn {
+            padding: 6px 15px;
+            border: none;
+            background: transparent;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            color: var(--white);
+        }
+
+        .theme-btn.active {
+            background-color: rgba(0, 255, 255, 0.2);
+            box-shadow: var(--neon-glow);
+        }
+
+        .light-theme .theme-btn.active {
+            background-color: rgba(74, 144, 226, 0.2);
+        }
+
+        #login-form, #signup-form {
+            transition: all 0.3s ease;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .light-theme ::-webkit-scrollbar-track {
+            background: rgba(74, 144, 226, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--neon-blue), var(--purple-magenta));
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(var(--cyan-glow), var(--purple-magenta));
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .container {
+                margin: 10px;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+            
+            .quick-links {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+        <button class="theme-btn active" onclick="toggleTheme('dark')">🌙</button>
+        <button class="theme-btn" onclick="toggleTheme('light')">☀️</button>
+    </div>
+
+    <!-- Login Form -->
+    <div class="container" id="login-container">
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">🎙️</div>
+                <h1>Articulearn</h1>
+            </div>
+            <p class="tagline">Your AI Speech Therapist</p>
+        </div>
+        
+        <div class="form-container" id="login-form">
+            <h2 class="form-title">Login</h2>
+            <p class="form-subtitle">Sign in to your account</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                </div>
+           <button class="submit-btn" onclick="window.location.href='gen.html'">Login</button>
+
+            </form>
+            
+            <div class="switch-form">
+                <p>Don't have an account? <a href="#" id="show-signup">Register</a></p>
+            </div>
+            
+            <div class="divider">
+                <span>Quick Access</span>
+            </div>
+            
+            <div class="quick-links">
+                <div class="quick-link">Abstract</div>
+                <div class="quick-link">Search Topics</div>
+                <div class="quick-link">Confused Kit</div>
+                <div class="quick-link">Reflexed Kit</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Form -->
+    <div class="container hidden" id="signup-container">
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">🎙️</div>
+                <h1>Articulearn</h1>
+            </div>
+            <p class="tagline">Your AI Speech Therapist</p>
+        </div>
+        
+        <div class="form-container" id="signup-form">
+            <h2 class="form-title">Signup</h2>
+            <p class="form-subtitle">Create your account</p>
+            
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm-password">Confirm Password</label>
+                    <input type="password" id="signup-confirm-password" placeholder="Confirm your password" required>
+                </div>
+               <button class="submit-btn" onclick="window.location.href='gen.html'">Signup</button>
+
+            </form>
+            
+            <div class="switch-form">
+                <p>Already have an account? <a href="gen.html" id="show-login">Login</a></p>
+            </div>
+            
+            <div class="divider">
+                <span>Quick Access</span>
+            </div>
+            
+            <div class="quick-links">
+                <div class="quick-link">Abstract</div>
+                <div class="quick-link">Search Topics</div>
+                <div class="quick-link">Confused Kit</div>
+                <div class="quick-link">Reflexed Kit</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle Function
+        function toggleTheme(theme) {
+            const body = document.body;
+            const darkBtn = document.querySelector('.theme-toggle .theme-btn:nth-child(1)');
+            const lightBtn = document.querySelector('.theme-toggle .theme-btn:nth-child(2)');
+            
+            if (theme === 'light') {
+                body.classList.add('light-theme');
+                darkBtn.classList.remove('active');
+                lightBtn.classList.add('active');
+            } else {
+                body.classList.remove('light-theme');
+                darkBtn.classList.add('active');
+                lightBtn.classList.remove('active');
+            }
+        }
+
+        // Form toggle functionality
+        document.getElementById('show-signup').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('login-container').classList.add('hidden');
+            document.getElementById('signup-container').classList.remove('hidden');
+        });
+
+        document.getElementById('show-login').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('signup-container').classList.add('hidden');
+            document.getElementById('login-container').classList.remove('hidden');
+        });
+
+        // Form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // In a real app, this would send data to a server
+            console.log('Login attempt:', { email, password });
+            alert('Login functionality would be implemented here');
+            
+            // Simulate successful login and redirect
+            setTimeout(() => {
+                window.location.href = 'gen.html'; // Redirect to dashboard
+            }, 1000);
+        });
+
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('signup-confirm-password').value;
+            
+            // Validate passwords match
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            // In a real app, this would send data to a server
+            console.log('Signup attempt:', { email, password });
+            alert('Signup functionality would be implemented here');
+            
+            // Simulate successful signup and redirect
+            setTimeout(() => {
+                window.location.href = 'gen.html'; // Redirect to dashboard
+            }, 1000);
+        });
+
+        // Quick links functionality
+        document.querySelectorAll('.quick-link').forEach(link => {
+            link.addEventListener('click', function() {
+                const linkText = this.textContent;
+                let message = '';
+                
+                switch(linkText) {
+                    case 'Abstract':
+                        message = 'Abstract feature would provide quick summaries of learning materials';
+                        break;
+                    case 'Search Topics':
+                        message = 'Search Topics would allow you to find specific learning content';
+                        break;
+                    case 'Confused Kit':
+                        message = 'Confused Kit would help with difficult pronunciation concepts';
+                        break;
+                    case 'Reflexed Kit':
+                        message = 'Reflexed Kit would provide advanced speech exercises';
+                        break;
+                    default:
+                        message = `"${linkText}" feature would be implemented here`;
+                }
+                
+                alert(message);
+            });
+        });
+
+        // Add glowing effect to form container periodically
+        setInterval(() => {
+            const formContainers = document.querySelectorAll('.form-container');
+            formContainers.forEach(container => {
+                if (Math.random() > 0.7) {
+                    container.style.boxShadow = '0 0 15px rgba(0, 255, 255, 0.5)';
+                    setTimeout(() => {
+                        container.style.boxShadow = '';
+                    }, 1000);
+                }
+            });
+        }, 3000);
+    </script>
+</body>
+</html>

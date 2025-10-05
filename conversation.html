@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Interview AI Chatbot (Futuristic)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #0f2027;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    overflow: hidden;
+    position: relative;
+    color: #e3f2fd;
+  }
+
+  /* ===== PARTICLE BACKGROUND ===== */
+  canvas#bgCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ===== CONTAINER ===== */
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 700px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.15);
+    animation: fadeIn 0.8s ease;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 2rem;
+    background: linear-gradient(to right, #00ffff, #9d4edd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+  }
+
+  .section { margin-bottom: 25px; }
+  h2 {
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+    color: #80deea;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .output-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(0, 255, 255, 0.25);
+    border-radius: 12px;
+    padding: 15px;
+    min-height: 60px;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #e0f7fa;
+    box-shadow: inset 0 0 15px rgba(0, 255, 255, 0.05);
+    transition: all 0.3s ease;
+  }
+
+  #controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+  }
+
+  button {
+    position: relative;
+    padding: 12px 28px;
+    font-size: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #00e5ff, #9c27b0);
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    overflow: hidden;
+  }
+  button:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.2);
+    transform: skewX(-20deg);
+    transition: 0.5s;
+  }
+  button:hover:before { left: 150%; }
+  button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background: rgba(255, 255, 255, 0.1);
+  }
+  #stopBtn {
+    background: linear-gradient(135deg, #ff1744, #d500f9);
+  }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .pulse { animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(0, 255, 255, 0.5); } 70% { box-shadow: 0 0 0 15px rgba(0, 255, 255, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 255, 255, 0); } }
+
+  .status {
+    text-align: center;
+    margin-top: 10px;
+    color: #b3e5fc;
+    font-size: 0.9rem;
+  }
+  
+  .recording-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+    color: #ff5252;
+    font-weight: 500;
+  }
+  
+  .recording-dot {
+    width: 10px;
+    height: 10px;
+    background-color: #ff5252;
+    border-radius: 50%;
+    animation: blink 1.5s infinite;
+  }
+  
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Particle Background -->
+<canvas id="bgCanvas"></canvas>
+
+<div class="container">
+  <h1>🚀 Interview AI Assistant</h1>
+
+  <div class="section">
+    <h2>Question</h2>
+    <p id="question" class="output-box">Click Start to begin the interview.</p>
+  </div>
+
+  <div class="section">
+    <h2>Your Answer</h2>
+    <p id="answer" class="output-box">Your transcribed answer will appear here.</p>
+  </div>
+
+  <div class="section">
+    <h2>Feedback</h2>
+    <p id="feedback" class="output-box">AI feedback will appear here.</p>
+  </div>
+
+  <div id="controls">
+    <button id="startBtn" class="pulse">Start Interview</button>
+    <button id="speakBtn" disabled>🎙 Record</button>
+    <button id="stopBtn" disabled>⏹ Stop</button>
+  </div>
+  
+  <div id="recordingIndicator" class="recording-indicator" style="display: none;">
+    <div class="recording-dot"></div>
+    <span>Recording in progress...</span>
+  </div>
+
+  <div class="status" id="statusText">Idle...</div>
+</div>
+
+<script>
+  // ==== PARTICLE BACKGROUND ====
+  const canvas = document.getElementById('bgCanvas');
+  const ctx = canvas.getContext('2d');
+  let width = canvas.width = window.innerWidth;
+  let height = canvas.height = window.innerHeight;
+  const particles = [];
+
+  for (let i = 0; i < 80; i++) {
+    particles.push({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      radius: Math.random() * 2 + 1,
+      dx: (Math.random() - 0.5) * 0.5,
+      dy: (Math.random() - 0.5) * 0.5,
+    });
+  }
+
+  function animateParticles() {
+    ctx.clearRect(0, 0, width, height);
+    particles.forEach(p => {
+      p.x += p.dx;
+      p.y += p.dy;
+
+      if(p.x < 0 || p.x > width) p.dx *= -1;
+      if(p.y < 0 || p.y > height) p.dy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(0, 245, 255, 0.7)';
+      ctx.fill();
+    });
+    requestAnimationFrame(animateParticles);
+  }
+
+  window.addEventListener('resize', () => { 
+    width = canvas.width = window.innerWidth; 
+    height = canvas.height = window.innerHeight; 
+  });
+
+  animateParticles();
+
+  // ==== INTERVIEW AI FUNCTIONALITY ====
+  const startBtn = document.getElementById('startBtn');
+  const speakBtn = document.getElementById('speakBtn');
+  const stopBtn = document.getElementById('stopBtn');
+  const questionElem = document.getElementById('question');
+  const answerElem = document.getElementById('answer');
+  const feedbackElem = document.getElementById('feedback');
+  const statusText = document.getElementById('statusText');
+  const recordingIndicator = document.getElementById('recordingIndicator');
+
+  // For demo purposes, we'll simulate API calls
+  const API_BASE = 'http://localhost:8080';
+  let currentQuestion = "";
+  let mediaRecorder;
+  let audioChunks = [];
+
+  // Sample interview questions
+  const interviewQuestions = [
+    "Tell me about yourself and your professional background.",
+    "What are your greatest strengths and weaknesses?",
+    "Why do you want to work for our company?",
+    "Where do you see yourself in five years?",
+    "Tell me about a challenging project you worked on and how you handled it.",
+    "How do you handle pressure or stressful situations?",
+    "What is your greatest professional achievement?",
+    "Do you have any questions for me about the role or company?"
+  ];
+  
+  let currentQuestionIndex = 0;
+
+  function speak(text) {
+    return new Promise(resolve => {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = 1.05;
+      utterance.onend = resolve;
+      speechSynthesis.speak(utterance);
+    });
+  }
+
+  // Simulate fetching a question from the server
+  async function fetchQuestion() {
+    try {
+      statusText.textContent = "Fetching question...";
+      
+      // Simulate API delay
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      if (currentQuestionIndex < interviewQuestions.length) {
+        currentQuestion = interviewQuestions[currentQuestionIndex];
+        questionElem.textContent = currentQuestion;
+        feedbackElem.textContent = "Waiting for your response...";
+        answerElem.textContent = "Speak your answer after the recording starts.";
+        
+        // Speak the question
+        await speak(currentQuestion);
+        
+        speakBtn.disabled = false;
+        startBtn.disabled = true;
+        stopBtn.disabled = true;
+        statusText.textContent = "Question received. Ready to record.";
+      } else {
+        questionElem.textContent = "Interview finished. Thank you!";
+        speakBtn.disabled = true;
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+        statusText.textContent = "Interview complete.";
+        await speak("Great job! The interview is complete.");
+      }
+    } catch (err) { 
+      questionElem.textContent = "Error fetching question."; 
+      console.error(err); 
+    }
+  }
+
+  // Start recording the user's answer
+  async function startRecording() {
+    try {
+      audioChunks = [];
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      mediaRecorder = new MediaRecorder(stream);
+      
+      mediaRecorder.ondataavailable = e => { 
+        if(e.data.size > 0) audioChunks.push(e.data); 
+      };
+      
+      mediaRecorder.onstop = async () => {
+        recordingIndicator.style.display = "none";
+        statusText.textContent = "Processing answer...";
+        
+        // Simulate API call to transcribe audio
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        
+        // Simulate transcribed text
+        const simulatedAnswers = [
+          "I'm a software developer with five years of experience in web technologies.",
+          "My greatest strength is my problem-solving ability, and I'm working on improving my public speaking skills.",
+          "I'm impressed by your company's innovative products and company culture.",
+          "In five years, I hope to be in a leadership role, mentoring junior developers.",
+          "I once led a team to deliver a complex project under a tight deadline by implementing agile methodologies.",
+          "I stay calm under pressure by breaking problems down into manageable tasks.",
+          "My greatest achievement was redesigning our database system, which improved performance by 40%.",
+          "Yes, I'd like to know more about the team dynamics and opportunities for professional development."
+        ];
+        
+        const transcribedText = simulatedAnswers[currentQuestionIndex] || "I'm not sure how to answer that question.";
+        answerElem.textContent = transcribedText;
+        
+        // Simulate getting feedback from AI
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        
+        const feedbackMessages = [
+          "Good introduction. You clearly outlined your experience and skills.",
+          "Excellent self-awareness. You presented both strengths and areas for improvement effectively.",
+          "Great answer! You've clearly researched our company and understand our values.",
+          "Good career planning. You have clear goals that align with professional growth.",
+          "Excellent example. You demonstrated problem-solving and leadership skills.",
+          "Good approach to stress management. Your method shows maturity and practicality.",
+          "Impressive achievement! Quantifying results makes your answer more impactful.",
+          "Good questions. They show genuine interest in the role and company culture."
+        ];
+        
+        const feedback = feedbackMessages[currentQuestionIndex] || "Thank you for your answer.";
+        feedbackElem.textContent = feedback;
+        
+        // Speak the feedback
+        await speak(feedback);
+        
+        // Move to next question or finish interview
+        currentQuestionIndex++;
+        
+        if (currentQuestionIndex < interviewQuestions.length) {
+          statusText.textContent = "Ready for next question.";
+          speakBtn.disabled = false;
+          stopBtn.disabled = true;
+          
+          // Automatically fetch next question after a delay
+          setTimeout(() => {
+            fetchQuestion();
+          }, 2000);
+        } else {
+          questionElem.textContent = "Interview finished. Thank you!";
+          speakBtn.disabled = true;
+          startBtn.disabled = false;
+          stopBtn.disabled = true;
+          statusText.textContent = "Interview complete.";
+        }
+      };
+
+      mediaRecorder.start();
+      speakBtn.disabled = true;
+      stopBtn.disabled = false;
+      recordingIndicator.style.display = "flex";
+      statusText.textContent = "Recording...";
+      feedbackElem.textContent = "🎙 Listening...";
+    } catch (error) {
+      console.error("Error starting recording:", error);
+      statusText.textContent = "Error accessing microphone.";
+    }
+  }
+
+  // Event handlers
+  startBtn.onclick = async () => {
+    startBtn.disabled = true;
+    speakBtn.disabled = true;
+    stopBtn.disabled = true;
+    statusText.textContent = "Starting interview...";
+    
+    // Reset interview state
+    currentQuestionIndex = 0;
+    questionElem.textContent = "Preparing first question...";
+    answerElem.textContent = "Your transcribed answer will appear here.";
+    feedbackElem.textContent = "AI feedback will appear here.";
+    
+    // Simulate API reset
+    await new Promise(resolve => setTimeout(resolve, 800));
+    
+    // Fetch first question
+    await fetchQuestion();
+  };
+
+  speakBtn.onclick = () => startRecording();
+  
+  stopBtn.onclick = () => { 
+    if(mediaRecorder && mediaRecorder.state !== 'inactive') {
+      mediaRecorder.stop();
+      // Stop all tracks in the stream
+      mediaRecorder.stream.getTracks().forEach(track => track.stop());
+    }
+    speakBtn.disabled = false; 
+    stopBtn.disabled = true;
+    recordingIndicator.style.display = "none";
+  };
+</script>
+</body>
+</html>

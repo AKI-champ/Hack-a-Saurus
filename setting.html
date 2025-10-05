@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArticuLearn - Settings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --neon-blue: #00FFFF;
+            --purple-magenta: #9D4EDD;
+            --deep-navy: #0F172A;
+            --dark-slate: #1E293B;
+            --white: #F8FAFC;
+            --cyan-glow: #22D3EE;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+            --neon-glow: 0 0 10px rgba(0, 255, 255, 0.7), 0 0 20px rgba(0, 255, 255, 0.5), 0 0 30px rgba(0, 255, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--deep-navy);
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, var(--dark-slate), #0a0f1d);
+            color: var(--white);
+            padding: 20px 0;
+            transition: all 0.3s ease;
+            box-shadow: var(--card-shadow);
+            z-index: 10;
+            border-right: 1px solid rgba(0, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            padding: 0 20px 20px;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            margin-left: 10px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--purple-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: var(--neon-glow);
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+            filter: drop-shadow(0 0 5px var(--neon-blue));
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 0 15px;
+        }
+
+        .nav-links li {
+            margin-bottom: 10px;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: rgba(0, 255, 255, 0.1);
+            box-shadow: var(--neon-glow);
+        }
+
+        .nav-links i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+            filter: drop-shadow(0 0 3px var(--neon-blue));
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            background: radial-gradient(circle at top right, rgba(0, 255, 255, 0.05), transparent 50%),
+                        radial-gradient(circle at bottom left, rgba(157, 78, 221, 0.05), transparent 50%);
+        }
+
+        /* Header Styles */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--card-shadow);
+            z-index: 5;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .theme-toggle {
+            display: flex;
+            background-color: rgba(0, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 5px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .theme-btn {
+            padding: 6px 15px;
+            border: none;
+            background: transparent;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            color: var(--white);
+        }
+
+        .theme-btn.active {
+            background-color: rgba(0, 255, 255, 0.2);
+            box-shadow: var(--neon-glow);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--white);
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 0 3px var(--neon-blue));
+        }
+
+        .icon-btn:hover {
+            background-color: rgba(0, 255, 255, 0.1);
+        }
+
+        .icon-btn.active {
+            background-color: var(--neon-blue);
+            color: var(--deep-navy);
+            box-shadow: var(--neon-glow);
+        }
+
+        /* Notification Badge */
+        .notification-container {
+            position: relative;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 5px rgba(255, 71, 87, 0.7);
+        }
+
+        /* Content Area */
+        .content {
+            padding: 30px;
+            flex: 1;
+        }
+
+        /* Settings Specific Styles */
+        .settings-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .settings-header {
+            margin-bottom: 30px;
+        }
+
+        .settings-header h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(90deg, var(--neon-blue), var(--purple-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: var(--neon-glow);
+            margin-bottom: 10px;
+        }
+
+        .settings-category {
+            margin-bottom: 30px;
+        }
+
+        .category-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+            padding-bottom: 10px;
+        }
+
+        .settings-card {
+            background: var(--dark-slate);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .settings-card:hover {
+            box-shadow: var(--neon-glow);
+            border-color: rgba(0, 255, 255, 0.3);
+        }
+
+        .settings-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--purple-magenta));
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .setting-info p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.1);
+            transition: .4s;
+            border-radius: 34px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 3px;
+            background-color: var(--white);
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background: linear-gradient(90deg, var(--neon-blue), var(--purple-magenta));
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(30px);
+        }
+
+        /* Select Dropdown */
+        .select-wrapper {
+            position: relative;
+            min-width: 150px;
+        }
+
+        .select-wrapper select {
+            width: 100%;
+            padding: 10px 15px;
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 8px;
+            color: var(--white);
+            font-size: 0.9rem;
+            appearance: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .select-wrapper select:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(0, 255, 255, 0.2);
+        }
+
+        .select-wrapper::after {
+            content: "▼";
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--neon-blue);
+            pointer-events: none;
+            font-size: 0.8rem;
+        }
+
+        /* Range Slider */
+        .range-slider {
+            width: 200px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .range-slider input[type="range"] {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .range-slider input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--purple-magenta));
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: var(--neon-glow);
+        }
+
+        .range-value {
+            min-width: 40px;
+            text-align: center;
+            background: rgba(0, 255, 255, 0.1);
+            padding: 5px 10px;
+            border-radius: 5px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--neon-blue), var(--purple-magenta));
+            color: var(--deep-navy);
+            box-shadow: var(--neon-glow);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.7);
+        }
+
+        .danger-zone {
+            border-color: rgba(255, 0, 0, 0.3) !important;
+        }
+
+        .danger-zone::before {
+            background: linear-gradient(90deg, #ff0000, #ff6b6b) !important;
+        }
+
+        .btn-danger {
+            background: linear-gradient(90deg, #ff0000, #ff6b6b);
+            color: var(--white);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            
+            .setting-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .range-slider {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🎙️</div>
+                <h1>ArticuLearn</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="gen.html"><i>📊</i> Dashboard</a></li>
+                <li><a href="chatbot.html"><i>💬</i> Conversations</a></li>
+                <li><a href="pronounciation.html"><i>🔊</i> Pronunciation</a></li>
+                <li><a href="progress.html"><i>📈</i> Progress Reports</a></li>
+                <li><a href="game1.html"><i>🎯</i> Voice Exercises</a></li>
+                <li><a href="help.html"><i>🧭</i> Navigation / Help</a></li>
+                <li><a href="setting.html" class="active"><i>⚙️</i> Settings</a></li>
+                <li><a href="home1.html"><i>🚪</i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div></div> <!-- Empty div for spacing -->
+                <div class="header-right">
+                    <div class="theme-toggle">
+                        <button class="theme-btn active" onclick="toggleTheme('dark')"><i class="fas fa-moon"></i></button>
+                        <button class="theme-btn" onclick="toggleTheme('light')"><i class="fas fa-sun"></i></button>
+                    </div>
+                    <div class="header-icons">
+                        <div class="notification-container">
+                            <button class="icon-btn"><i class="fas fa-bell"></i></button>
+                            <span class="notification-badge">3</span>
+                        </div>
+                        <a href="setting.html" class="icon-btn"><i class="fas fa-user"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="content">
+                <div class="settings-container">
+                    <div class="settings-header">
+                        <h1>Settings</h1>
+                        <p>Customize your ArticuLearn experience</p>
+                    </div>
+
+                    <!-- Voice Settings -->
+                    <div class="settings-category">
+                        <h2 class="category-title">Voice & Audio Settings</h2>
+                        <div class="settings-card">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Voice Assistant</h3>
+                                    <p>Choose your preferred AI voice</p>
+                                </div>
+                                <div class="select-wrapper">
+                                    <select>
+                                        <option>Alex (Male)</option>
+                                        <option>Emma (Female)</option>
+                                        <option>David (Male)</option>
+                                        <option>Sophia (Female)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Speech Rate</h3>
+                                    <p>Adjust how fast the AI speaks</p>
+                                </div>
+                                <div class="range-slider">
+                                    <input type="range" min="0.5" max="2" step="0.1" value="1" id="speechRate">
+                                    <span class="range-value" id="speechRateValue">1.0x</span>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Auto-play Responses</h3>
+                                    <p>Automatically play AI responses</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pronunciation Settings -->
+                    <div class="settings-category">
+                        <h2 class="category-title">Pronunciation Settings</h2>
+                        <div class="settings-card">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Accent Training</h3>
+                                    <p>Choose target accent for practice</p>
+                                </div>
+                                <div class="select-wrapper">
+                                    <select>
+                                        <option>American English</option>
+                                        <option>British English</option>
+                                        <option>Australian English</option>
+                                        <option>Indian English</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Real-time Feedback</h3>
+                                    <p>Get instant pronunciation feedback</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Difficulty Level</h3>
+                                    <p>Set pronunciation exercise difficulty</p>
+                                </div>
+                                <div class="select-wrapper">
+                                    <select>
+                                        <option>Beginner</option>
+                                        <option>Intermediate</option>
+                                        <option>Advanced</option>
+                                        <option>Expert</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notification Settings -->
+                    <div class="settings-category">
+                        <h2 class="category-title">Notification & Privacy</h2>
+                        <div class="settings-card">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Practice Reminders</h3>
+                                    <p>Daily reminders to practice</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Progress Reports</h3>
+                                    <p>Weekly progress email reports</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Data Collection</h3>
+                                    <p>Help improve AI by sharing data</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Account Settings -->
+                    <div class="settings-category">
+                        <h2 class="category-title">Account & Data</h2>
+                        <div class="settings-card">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Language Preference</h3>
+                                    <p>Interface language</p>
+                                </div>
+                                <div class="select-wrapper">
+                                    <select id="languageSelect">
+                                        <option value="en">English</option>
+                                        <option value="es">Spanish</option>
+                                        <option value="fr">French</option>
+                                        <option value="de">German</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Auto-save Progress</h3>
+                                    <p>Automatically save learning progress</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Danger Zone -->
+                    <div class="settings-category">
+                        <h2 class="category-title" style="color: #ff6b6b;">Danger Zone</h2>
+                        <div class="settings-card danger-zone">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Clear Practice Data</h3>
+                                    <p>Delete all your practice history</p>
+                                </div>
+                                <button class="btn btn-secondary" id="clearDataBtn">Clear Data</button>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Delete Account</h3>
+                                    <p>Permanently delete your account</p>
+                                </div>
+                                <button class="btn btn-danger" id="deleteAccountBtn">Delete Account</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="settings-category">
+                        <div style="display: flex; gap: 15px; justify-content: flex-end;">
+                            <button class="btn btn-secondary" id="resetBtn">Reset to Default</button>
+                            <button class="btn btn-primary" id="saveBtn">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme toggle functionality
+        function toggleTheme(theme) {
+            const darkBtn = document.querySelector('.theme-toggle button:first-child');
+            const lightBtn = document.querySelector('.theme-toggle button:last-child');
+            
+            if (theme === 'dark') {
+                darkBtn.classList.add('active');
+                lightBtn.classList.remove('active');
+                document.body.style.backgroundColor = '#0F172A';
+                document.body.style.color = '#F8FAFC';
+            } else {
+                lightBtn.classList.add('active');
+                darkBtn.classList.remove('active');
+                document.body.style.backgroundColor = '#F8FAFC';
+                document.body.style.color = '#0F172A';
+            }
+        }
+
+        // Settings functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Save settings button
+            document.getElementById('saveBtn').addEventListener('click', function() {
+                alert('Settings saved successfully!');
+            });
+
+            // Reset settings button
+            document.getElementById('resetBtn').addEventListener('click', function() {
+                if(confirm('Are you sure you want to reset all settings to default?')) {
+                    alert('Settings reset to default!');
+                    // Reset all form elements to default values
+                    document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                        checkbox.checked = false;
+                    });
+                    document.getElementById('speechRate').value = 1;
+                    document.getElementById('speechRateValue').textContent = '1.0x';
+                    document.querySelectorAll('select').forEach(select => {
+                        select.selectedIndex = 0;
+                    });
+                }
+            });
+
+            // Clear data button
+            document.getElementById('clearDataBtn').addEventListener('click', function() {
+                if(confirm('Are you sure you want to clear all your practice data? This cannot be undone.')) {
+                    alert('Practice data cleared!');
+                }
+            });
+
+            // Delete account button
+            document.getElementById('deleteAccountBtn').addEventListener('click', function() {
+                if(confirm('This will permanently delete your account and all data. This action cannot be undone.')) {
+                    alert('Account deletion scheduled!');
+                }
+            });
+
+            // Range slider value display
+            const speechRateSlider = document.getElementById('speechRate');
+            const speechRateValue = document.getElementById('speechRateValue');
+            
+            speechRateSlider.addEventListener('input', function() {
+                speechRateValue.textContent = `${this.value}x`;
+            });
+        });
+    </script>
+</body>
+</html>

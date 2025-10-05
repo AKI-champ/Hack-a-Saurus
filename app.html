@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Speech Evaluation Tool</title>
+<style>
+/* Body + Background */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #0f172a;
+  color: #fff;
+  /* REMOVED: overflow: hidden; */
+  min-height: 100vh;
+}
+
+/* Particle Canvas */
+#particleCanvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Glass Card */
+.glass {
+  position: relative;
+  z-index: 1;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 30px 40px;
+  max-width: 900px;
+  margin: 50px auto;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  /* ADDED: Ensure content doesn't get cut off */
+  overflow: visible;
+}
+
+/* Headings */
+h1 {
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 30px;
+  text-shadow: 0 0 8px #0ff;
+}
+
+/* Paragraph */
+#paragraph {
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  box-shadow: inset 0 0 8px rgba(0,255,255,0.2);
+  /* ADDED: Ensure text wraps properly */
+  word-wrap: break-word;
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+  padding: 12px 20px;
+  margin: 10px 10px 20px 0;
+  font-size: 16px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #00ffff, #9d4edd);
+  color: #0f172a;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(0,255,255,0.4), 0 0 25px rgba(157,78,221,0.3);
+}
+button:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #00ffff, 0 0 30px #9d4edd;
+}
+button:disabled {
+  background: rgba(255,255,255,0.2);
+  color: #888;
+  cursor: not-allowed;
+}
+
+/* Score + Details */
+#score {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+#details {
+  font-size: 1rem;
+  background: rgba(255,255,255,0.05);
+  padding: 15px 20px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 10px rgba(0,255,255,0.1);
+  /* ADDED: Ensure content wraps */
+  word-wrap: break-word;
+}
+
+/* Highlighted words */
+.correct { color: #00ffcc; font-weight: bold; }
+.missed { color: #ff4d6d; font-weight: bold; }
+.error { color: #ff3d3d; font-weight: bold; }
+
+/* ADDED: Responsive design for smaller screens */
+@media (max-width: 768px) {
+  .glass {
+    padding: 20px;
+    margin: 20px;
+    max-width: calc(100% - 40px);
+  }
+  
+  #paragraph {
+    font-size: 1rem;
+    padding: 15px;
+  }
+  
+  button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<canvas id="particleCanvas"></canvas>
+
+<div class="glass">
+  <h1>Speech Evaluation Tool</h1>
+
+  <p id="paragraph">
+    The curious fox jumped over a yawning hound, startling the quiet sheep that grazed near shimmering ponds. Bright clouds drift lazily above while children shout, laugh, and chase vivid kites twisting fiercely in the warm breeze. Jill's voice rose sharply, calling Peter to hurry before the golden sun dipped below the jagged hills. Strange echoes bounced from ancient stone walls, carrying whispers of long-told tales. Under a tall oak, an old man brewed tea, humming soft tunes. Every sound and sight blended, painting a moment both familiar and magical, where time seemed to pause, inviting dreams to wander freely forever.
+  </p>
+
+  <button id="startBtn">🎙 Start Recording</button>
+  <button id="stopBtn" disabled>⏹ Stop Recording</button>
+  <button id="speakBtn" title="Read Paragraph Aloud">🔊 Speak Paragraph</button>
+
+  <h2>Result:</h2>
+  <div id="score"></div>
+  <div id="details"></div>
+</div>
+
+<script>
+// ----------------- Particle Background -----------------
+const canvas = document.getElementById('particleCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const particles = [];
+const particleCount = 60;
+
+class Particle {
+  constructor() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 5 + 2;
+    this.speedX = (Math.random() - 0.5) * 1.2;
+    this.speedY = (Math.random() - 0.5) * 1.2;
+    this.color = `rgba(0,255,255,${Math.random()*0.7+0.3})`;
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+    if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+    ctx.fillStyle = this.color;
+    ctx.fill();
+  }
+}
+
+for (let i=0; i<particleCount; i++) particles.push(new Particle());
+
+function animate() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animate);
+}
+animate();
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+// ----------------- Speech Evaluation Logic -----------------
+const startBtn = document.getElementById("startBtn");
+const stopBtn = document.getElementById("stopBtn");
+const speakBtn = document.getElementById("speakBtn");
+const paragraphEl = document.getElementById("paragraph");
+const scoreEl = document.getElementById("score");
+const detailsEl = document.getElementById("details");
+
+let mediaRecorder;
+let audioChunks = [];
+
+// Speak paragraph aloud
+speakBtn.addEventListener("click", () => {
+  if ('speechSynthesis' in window) {
+    const utterance = new SpeechSynthesisUtterance(paragraphEl.textContent.trim());
+    speechSynthesis.speak(utterance);
+  } else {
+    alert("Speech synthesis not supported.");
+  }
+});
+
+// Start recording
+startBtn.addEventListener("click", async () => {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    mediaRecorder = new MediaRecorder(stream);
+    audioChunks = [];
+
+    mediaRecorder.ondataavailable = e => {
+      if (e.data.size > 0) audioChunks.push(e.data);
+    };
+
+    mediaRecorder.onstop = async () => {
+      const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+      const formData = new FormData();
+      formData.append("audio", audioBlob, "speech.wav");
+
+      try {
+        const res = await fetch("http://localhost:8000/evaluate", { method: "POST", body: formData });
+        const data = await res.json();
+
+        if (data.error) {
+          scoreEl.innerHTML = `<span class="error">Error: ${data.error}</span>`;
+          detailsEl.innerHTML = "";
+          return;
+        }
+
+        const accuracy = ((data.matched_words / data.total_words) * 100).toFixed(2);
+
+        // Highlight correct & missed words
+        const originalWords = data.paragraph.split(" ");
+        const spokenWords = data.spoken_text.split(" ");
+        const highlightedOriginal = originalWords.map(word => {
+          return spokenWords.includes(word)
+            ? `<span class="correct">${word}</span>`
+            : `<span class="missed">${word}</span>`;
+        }).join(" ");
+        const extraWords = spokenWords.filter(w => !originalWords.includes(w));
+
+        scoreEl.innerHTML = `
+          <strong>Score:</strong> ${data.score} / ${data.total_words} 
+          (<strong>${accuracy}% accuracy</strong>)<br>
+          <strong>Words per minute:</strong> ${data.words_per_minute} <br>
+          <em>${data.fluency_feedback}</em>
+        `;
+
+        detailsEl.innerHTML = `
+          <p><strong>Original Paragraph (Green = Correct, Red = Missed):</strong></p>
+          <p>${highlightedOriginal}</p>
+          <p><strong>Your Speech:</strong> ${data.spoken_text}</p>
+          <p><strong>Extra Words You Said:</strong> ${extraWords.length > 0 ? extraWords.join(", ") : "None"}</p>
+        `;
+      } catch (err) {
+        scoreEl.innerHTML = `<span class="error">Fetch error: ${err.message}</span>`;
+        detailsEl.innerHTML = "";
+      }
+    };
+
+    mediaRecorder.start();
+    startBtn.disabled = true;
+    stopBtn.disabled = false;
+    scoreEl.textContent = "";
+    detailsEl.textContent = "";
+
+  } catch (err) {
+    alert("Microphone access denied or not available.");
+  }
+});
+
+// Stop recording
+stopBtn.addEventListener("click", () => {
+  if (mediaRecorder && mediaRecorder.state !== "inactive") {
+    mediaRecorder.stop();
+    startBtn.disabled = false;
+    stopBtn.disabled = true;
+  }
+});
+</script>
+</body>
+</html>

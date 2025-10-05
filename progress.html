@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArticuLearn - Progress Report</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --neon-blue: #00FFFF;
+            --purple-magenta: #9D4EDD;
+            --deep-navy: #0F172A;
+            --dark-slate: #1E293B;
+            --white: #F8FAFC;
+            --cyan-glow: #22D3EE;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+            --neon-glow: 0 0 10px rgba(0, 255, 255, 0.7), 0 0 20px rgba(0, 255, 255, 0.5), 0 0 30px rgba(0, 255, 255, 0.3);
+            --magenta-glow: 0 0 10px rgba(157, 78, 221, 0.7), 0 0 20px rgba(157, 78, 221, 0.5);
+        }
+
+        .light-theme {
+            --neon-blue: #4A90E2;
+            --purple-magenta: #8B5FBF;
+            --deep-navy: #E8F4FF;
+            --dark-slate: #FFFFFF;
+            --white: #2D3748;
+            --cyan-glow: #38B2AC;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --neon-glow: 0 0 10px rgba(74, 144, 226, 0.3), 0 0 20px rgba(74, 144, 226, 0.2);
+            --magenta-glow: 0 0 10px rgba(139, 95, 191, 0.3), 0 0 20px rgba(139, 95, 191, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--deep-navy);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: all 0.3s ease;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, var(--dark-slate), var(--deep-navy));
+            color: var(--white);
+            padding: 20px 0;
+            transition: all 0.3s ease;
+            box-shadow: var(--card-shadow);
+            z-index: 10;
+            border-right: 1px solid rgba(0, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .light-theme .sidebar {
+            border-right: 1px solid rgba(74, 144, 226, 0.2);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            padding: 0 20px 20px;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .light-theme .logo {
+            border-bottom: 1px solid rgba(74, 144, 226, 0.2);
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            margin-left: 10px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--purple-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: var(--neon-glow);
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+            filter: drop-shadow(0 0 5px var(--neon-blue));
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 0 15px;
+        }
+
+        .nav-links li {
+            margin-bottom: 10px;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: rgba(0, 255, 255, 0.1);
+            box-shadow: var(--neon-glow);
+        }
+
+        .light-theme .nav-links a:hover, .light-theme .nav-links a.active {
+            background-color: rgba(74, 144, 226, 0.1);
+        }
+
+        .nav-links i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+            filter: drop-shadow(0 0 3px var(--neon-blue));
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            background: radial-gradient(circle at top right, rgba(0, 255, 255, 0.05), transparent 50%),
+                        radial-gradient(circle at bottom left, rgba(157, 78, 221, 0.05), transparent 50%);
+        }
+
+        .light-theme .main-content {
+            background: radial-gradient(circle at top right, rgba(74, 144, 226, 0.05), transparent 50%),
+                        radial-gradient(circle at bottom left, rgba(139, 95, 191, 0.05), transparent 50%);
+        }
+
+        /* Header Styles */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--card-shadow);
+            z-index: 5;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+        }
+
+        .light-theme .header {
+            background-color: rgba(255, 255, 255, 0.8);
+            border-bottom: 1px solid rgba(74, 144, 226, 0.2);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .theme-toggle {
+            display: flex;
+            background-color: rgba(0, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 5px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .light-theme .theme-toggle {
+            background-color: rgba(74, 144, 226, 0.1);
+            border: 1px solid rgba(74, 144, 226, 0.2);
+        }
+
+        .theme-btn {
+            padding: 6px 15px;
+            border: none;
+            background: transparent;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            color: var(--white);
+        }
+
+        .theme-btn.active {
+            background-color: rgba(0, 255, 255, 0.2);
+            box-shadow: var(--neon-glow);
+        }
+
+        .light-theme .theme-btn.active {
+            background-color: rgba(74, 144, 226, 0.2);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--white);
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 0 3px var(--neon-blue));
+        }
+
+        .icon-btn:hover {
+            background-color: rgba(0, 255, 255, 0.1);
+        }
+
+        .light-theme .icon-btn:hover {
+            background-color: rgba(74, 144, 226, 0.1);
+        }
+
+        .notification-container {
+            position: relative;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #EF4444;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 0 5px rgba(239, 68, 68, 0.7);
+        }
+
+        /* Content Area */
+        .content {
+            padding: 30px;
+            flex: 1;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background-color: var(--dark-slate);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .light-theme .stat-card {
+            border: 1px solid rgba(74, 144, 226, 0.1);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--purple-magenta));
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--neon-glow);
+            border-color: rgba(0, 255, 255, 0.3);
+        }
+
+        .light-theme .stat-card:hover {
+            border-color: rgba(74, 144, 226, 0.3);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 1.2rem;
+            background-color: rgba(0, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .light-theme .stat-icon {
+            background-color: rgba(74, 144, 226, 0.1);
+            border: 1px solid rgba(74, 144, 226, 0.2);
+        }
+
+        .blue-glow {
+            color: var(--neon-blue);
+            filter: drop-shadow(0 0 5px var(--neon-blue));
+        }
+
+        .purple-glow {
+            color: var(--purple-magenta);
+            filter: drop-shadow(0 0 5px var(--purple-magenta));
+        }
+
+        .teal-glow {
+            color: var(--cyan-glow);
+            filter: drop-shadow(0 0 5px var(--cyan-glow));
+        }
+
+        .orange-glow {
+            color: #F59E0B;
+            filter: drop-shadow(0 0 5px #F59E0B);
+        }
+
+        .stat-title {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+        }
+
+        .light-theme .stat-title {
+            color: rgba(45, 55, 72, 0.7);
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+
+        .light-theme .stat-value {
+            text-shadow: 0 0 10px rgba(74, 144, 226, 0.2);
+        }
+
+        .stat-progress {
+            height: 6px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: auto;
+        }
+
+        .light-theme .stat-progress {
+            background-color: rgba(45, 55, 72, 0.1);
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 3px;
+            box-shadow: 0 0 5px currentColor;
+        }
+
+        .blue-bar {
+            background-color: var(--neon-blue);
+            width: 85%;
+            color: var(--neon-blue);
+        }
+
+        .purple-bar {
+            background-color: var(--purple-magenta);
+            width: 72%;
+            color: var(--purple-magenta);
+        }
+
+        .teal-bar {
+            background-color: var(--cyan-glow);
+            width: 68%;
+            color: var(--cyan-glow);
+        }
+
+        .orange-bar {
+            background-color: #F59E0B;
+            width: 90%;
+            color: #F59E0B;
+        }
+
+        /* Interactive Sections */
+        .interactive-sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .section-card {
+            background-color: var(--dark-slate);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .light-theme .section-card {
+            border: 1px solid rgba(74, 144, 226, 0.1);
+        }
+
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--purple-magenta));
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+        }
+
+        .light-theme .section-title {
+            text-shadow: 0 0 5px rgba(74, 144, 226, 0.2);
+        }
+
+        /* Progress Graph */
+        .chart-container {
+            height: 250px;
+            margin-top: 10px;
+        }
+
+        /* Tasks Section */
+        .tasks-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: rgba(0, 255, 255, 0.05);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+        }
+
+        .light-theme .task-item {
+            background-color: rgba(74, 144, 226, 0.05);
+            border: 1px solid rgba(74, 144, 226, 0.1);
+        }
+
+        .task-item:hover {
+            background-color: rgba(0, 255, 255, 0.1);
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+        }
+
+        .light-theme .task-item:hover {
+            background-color: rgba(74, 144, 226, 0.1);
+            box-shadow: 0 0 10px rgba(74, 144, 226, 0.2);
+        }
+
+        .task-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--purple-magenta));
+            color: var(--deep-navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            box-shadow: var(--neon-glow);
+        }
+
+        .task-details {
+            flex: 1;
+        }
+
+        .task-title {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .task-progress {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task-bar {
+            flex: 1;
+            height: 6px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .light-theme .task-bar {
+            background-color: rgba(45, 55, 72, 0.1);
+        }
+
+        .task-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-blue), var(--purple-magenta));
+            border-radius: 3px;
+            box-shadow: 0 0 5px var(--neon-blue);
+        }
+
+        .task-xp {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+        }
+
+        .light-theme .task-xp {
+            color: rgba(45, 55, 72, 0.7);
+        }
+
+        /* Footer Styles */
+        .footer {
+            background-color: var(--dark-slate);
+            padding: 30px;
+            margin-top: auto;
+            border-top: 1px solid rgba(0, 255, 255, 0.1);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .light-theme .footer {
+            border-top: 1px solid rgba(74, 144, 226, 0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo h2 {
+            font-size: 1.5rem;
+            margin-left: 10px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--purple-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: var(--neon-glow);
+        }
+
+        .footer-logo-icon {
+            font-size: 1.8rem;
+            filter: drop-shadow(0 0 5px var(--neon-blue));
+        }
+
+        .footer-description {
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 300px;
+        }
+
+        .light-theme .footer-description {
+            color: rgba(45, 55, 72, 0.7);
+        }
+
+        .footer-heading {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+        }
+
+        .light-theme .footer-heading {
+            text-shadow: 0 0 5px rgba(74, 144, 226, 0.2);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .light-theme .footer-links a {
+            color: rgba(45, 55, 72, 0.7);
+        }
+
+        .footer-links a:hover {
+            color: var(--neon-blue);
+            text-shadow: 0 0 5px var(--neon-blue);
+        }
+
+        .footer-links i {
+            margin-right: 8px;
+            font-size: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(0, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .light-theme .social-link {
+            background-color: rgba(74, 144, 226, 0.1);
+            border: 1px solid rgba(74, 144, 226, 0.2);
+        }
+
+        .social-link:hover {
+            background-color: var(--neon-blue);
+            color: var(--deep-navy);
+            box-shadow: var(--neon-glow);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .light-theme .footer-bottom {
+            border-top: 1px solid rgba(74, 144, 226, 0.1);
+            color: rgba(45, 55, 72, 0.7);
+        }
+
+        /* Progress Report Specific Styles */
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .report-title {
+            font-size: 2rem;
+            background: linear-gradient(90deg, var(--neon-blue), var(--purple-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: var(--neon-glow);
+        }
+
+        .report-date {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .light-theme .report-date {
+            color: rgba(45, 55, 72, 0.7);
+        }
+
+        .report-section {
+            margin-bottom: 40px;
+        }
+
+        .report-section-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+        }
+
+        .light-theme .report-section-title {
+            border-bottom: 1px solid rgba(74, 144, 226, 0.2);
+            text-shadow: 0 0 5px rgba(74, 144, 226, 0.2);
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .report-card {
+            background-color: var(--dark-slate);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .light-theme .report-card {
+            border: 1px solid rgba(74, 144, 226, 0.1);
+        }
+
+        .report-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--purple-magenta));
+        }
+
+        .report-card-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+        }
+
+        .light-theme .report-card-title {
+            text-shadow: 0 0 5px rgba(74, 144, 226, 0.2);
+        }
+
+        .report-card-content {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .light-theme .report-card-content {
+            color: rgba(45, 55, 72, 0.8);
+        }
+
+        .report-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .report-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .light-theme .report-list li {
+            border-bottom: 1px solid rgba(74, 144, 226, 0.1);
+        }
+
+        .report-list li:last-child {
+            border-bottom: none;
+        }
+
+        .report-list .label {
+            font-weight: 500;
+        }
+
+        .report-list .value {
+            color: var(--neon-blue);
+            font-weight: 600;
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+        }
+
+        .light-theme .report-list .value {
+            text-shadow: 0 0 5px rgba(74, 144, 226, 0.2);
+        }
+
+        .report-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .badge-blue {
+            background-color: rgba(0, 255, 255, 0.2);
+            color: var(--neon-blue);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .badge-purple {
+            background-color: rgba(157, 78, 221, 0.2);
+            color: var(--purple-magenta);
+            border: 1px solid rgba(157, 78, 221, 0.3);
+        }
+
+        .badge-teal {
+            background-color: rgba(34, 211, 238, 0.2);
+            color: var(--cyan-glow);
+            border: 1px solid rgba(34, 211, 238, 0.3);
+        }
+
+        .badge-orange {
+            background-color: rgba(245, 158, 11, 0.2);
+            color: #F59E0B;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .report-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .report-btn {
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .report-btn-primary {
+            background: linear-gradient(90deg, var(--neon-blue), var(--purple-magenta));
+            color: var(--deep-navy);
+            box-shadow: var(--neon-glow);
+        }
+
+        .report-btn-secondary {
+            background-color: rgba(0, 255, 255, 0.1);
+            color: var(--neon-blue);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .light-theme .report-btn-secondary {
+            background-color: rgba(74, 144, 226, 0.1);
+            border: 1px solid rgba(74, 144, 226, 0.2);
+        }
+
+        .report-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .interactive-sections {
+                grid-template-columns: 1fr;
+            }
+            
+            .report-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+            }
+            
+            .nav-links {
+                display: flex;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            
+            .nav-links li {
+                margin-bottom: 0;
+                margin-right: 10px;
+            }
+            
+            .nav-links a {
+                white-space: nowrap;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .header {
+                padding: 15px 20px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .report-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .report-actions {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-right {
+                gap: 10px;
+            }
+            
+            .report-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .light-theme ::-webkit-scrollbar-track {
+            background: rgba(74, 144, 226, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--neon-blue), var(--purple-magenta));
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(var(--cyan-glow), var(--purple-magenta));
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🎙️</div>
+                <h1>ArticuLearn</h1>
+            </div>
+            <ul class="nav-links">
+             style="display: none;">डैशबोर्ड</span></a></li>
+                <li><a href="conversation.html" target="_blank"><i>💬</i> <span
+                            class="english">Conversations</span><span class="hindi"
+                            style="display: none;">वार्तालाप</span></a></li>
+                <li><a href="pronounciation.html" class="active"><i>🔊</i> <span class="english">Pronunciation</span><span class="hindi"
+                            style="display: none;">उच्चारण</span></a></li>
+                <li><a href="progress.html"><i>📈</i> <span class="english">Progress Reports</span><span class="hindi"
+                            style="display: none;">प्रगति रिपोर्ट</span></a></li>
+                <li><a href="game.html"><i>🎯</i> <span class="english">Voice Exercises</span><span class="hindi"
+                            style="display: none;">आवाज अभ्यास</span></a></li>
+                <li><a href="help.html"><i>🧭</i> <span class="english">Navigation / Help</span><span class="hindi"
+                            style="display: none;">नेविगेशन / सहायता</span></a></li>
+                <li><a href="setting.html"><i>⚙</i> <span class="english">Settings</span><span class="hindi"
+                            style="display: none;">सेटिंग्स</span></a></li>
+                <li><a href="home1.html"><i>🚪</i> <span class="english">Logout</span><span class="hindi"
+                            style="display: none;">लॉग आउट</span></a></li>
+            </ul>
+        </div>
+       
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div></div> <!-- Empty div for spacing -->
+                <div class="header-right">
+                    <div class="theme-toggle">
+                        <button class="theme-btn active" onclick="toggleTheme('dark')"><i class="fas fa-moon"></i></button>
+                        <button class="theme-btn" onclick="toggleTheme('light')"><i class="fas fa-sun"></i></button>
+                    </div>
+                    <div class="header-icons">
+                        <div class="notification-container">
+                            <button class="icon-btn"><i class="fas fa-bell"></i></button>
+                            <span class="notification-badge">3</span>
+                        </div>
+                        <a href="setting.html" class="icon-btn"><i class="fas fa-user"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content">
+                <!-- Report Header -->
+                <div class="report-header">
+                    <h1 class="report-title">Your Progress Report</h1>
+                    <div class="report-date">Generated on: <span id="current-date"></span></div>
+                </div>
+
+                <!-- Performance Overview -->
+                <div class="report-section">
+                    <h2 class="report-section-title">Performance Overview</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon blue-glow"><i class="fas fa-bullseye"></i></div>
+                                <div class="stat-title">Pronunciation Accuracy</div>
+                            </div>
+                            <div class="stat-value">85%</div>
+                            <div class="stat-progress">
+                                <div class="progress-bar blue-bar"></div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon purple-glow"><i class="fas fa-comments"></i></div>
+                                <div class="stat-title">Conversations Completed</div>
+                            </div>
+                            <div class="stat-value">72</div>
+                            <div class="stat-progress">
+                                <div class="progress-bar purple-bar"></div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon teal-glow"><i class="fas fa-microphone"></i></div>
+                                <div class="stat-title">Voice Clarity Score</div>
+                            </div>
+                            <div class="stat-value">68%</div>
+                            <div class="stat-progress">
+                                <div class="progress-bar teal-bar"></div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon orange-glow"><i class="fas fa-chart-line"></i></div>
+                                <div class="stat-title">Weekly Progress</div>
+                            </div>
+                            <div class="stat-value">+12%</div>
+                            <div class="stat-progress">
+                                <div class="progress-bar orange-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Tracking -->
+                <div class="report-section">
+                    <h2 class="report-section-title">Progress Tracking</h2>
+                    <div class="interactive-sections">
+                        <div class="section-card">
+                            <div class="section-header">
+                                <div class="section-title">Pronunciation Progress</div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="pronunciationChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="section-card">
+                            <div class="section-header">
+                                <div class="section-title">Weekly Activity</div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="activityChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Analysis -->
+                <div class="report-section">
+                    <h2 class="report-section-title">Detailed Analysis</h2>
+                    <div class="report-grid">
+                        <div class="report-card">
+                            <h3 class="report-card-title">Strengths</h3>
+                            <div class="report-card-content">
+                                <span class="report-badge badge-blue">Consonant Clarity</span>
+                                <span class="report-badge badge-purple">Sentence Flow</span>
+                                <span class="report-badge badge-teal">Vocabulary Usage</span>
+                                <p style="margin-top: 15px;">Your consonant pronunciation has improved significantly, with a 15% increase in clarity over the past month. Your ability to maintain sentence flow during conversations is now at an advanced level.</p>
+                            </div>
+                        </div>
+                        <div class="report-card">
+                            <h3 class="report-card-title">Areas for Improvement</h3>
+                            <div class="report-card-content">
+                                <span class="report-badge badge-orange">Vowel Sounds</span>
+                                <span class="report-badge badge-blue">Pacing</span>
+                                <span class="report-badge badge-purple">Intonation</span>
+                                <p style="margin-top: 15px;">Focus on vowel sounds, particularly the distinction between similar vowels. Your pacing could be more consistent, and intonation patterns need more variation to sound natural.</p>
+                            </div>
+                        </div>
+                        <div class="report-card">
+                            <h3 class="report-card-title">Skill Distribution</h3>
+                            <div class="report-card-content">
+                                <ul class="report-list">
+                                    <li><span class="label">Pronunciation Accuracy</span> <span class="value">85%</span></li>
+                                    <li><span class="label">Fluency</span> <span class="value">78%</span></li>
+                                    <li><span class="label">Vocabulary</span> <span class="value">82%</span></li>
+                                    <li><span class="label">Grammar</span> <span class="value">76%</span></li>
+                                    <li><span class="label">Listening Comprehension</span> <span class="value">88%</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="report-card">
+                            <h3 class="report-card-title">Achievements</h3>
+                            <div class="report-card-content">
+                                <ul class="report-list">
+                                    <li><span class="label">Conversation Master</span> <span class="value">72 completed</span></li>
+                                    <li><span class="label">Pronunciation Pro</span> <span class="value">Level 4</span></li>
+                                    <li><span class="label">Weekly Streak</span> <span class="value">3 weeks</span></li>
+                                    <li><span class="label">Total XP Earned</span> <span class="value">2,450</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Goals and Recommendations -->
+                <div class="report-section">
+                    <h2 class="report-section-title">Goals and Recommendations</h2>
+                    <div class="section-card">
+                        <div class="tasks-container">
+                            <div class="task-item">
+                                <div class="task-icon"><i class="fas fa-microphone-alt"></i></div>
+                                <div class="task-details">
+                                    <div class="task-title">Complete 5 pronunciation exercises focusing on vowel sounds</div>
+                                    <div class="task-progress">
+                                        <div class="task-bar">
+                                            <div class="task-fill" style="width: 60%"></div>
+                                        </div>
+                                        <div class="task-xp">+50 XP</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="task-item">
+                                <div class="task-icon"><i class="fas fa-comments"></i></div>
+                                <div class="task-details">
+                                    <div class="task-title">Practice intonation with 3 different conversation scenarios</div>
+                                    <div class="task-progress">
+                                        <div class="task-bar">
+                                            <div class="task-fill" style="width: 30%"></div>
+                                        </div>
+                                        <div class="task-xp">+100 XP</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="task-item">
+                                <div class="task-icon"><i class="fas fa-bullseye"></i></div>
+                                <div class="task-details">
+                                    <div class="task-title">Achieve 80% clarity in voice exercises</div>
+                                    <div class="task-progress">
+                                        <div class="task-bar">
+                                            <div class="task-fill" style="width: 45%"></div>
+                                        </div>
+                                        <div class="task-xp">+75 XP</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Report Actions -->
+                <div class="report-actions">
+                    <button class="report-btn report-btn-secondary">
+                        <i class="fas fa-download"></i> Download PDF
+                    </button>
+                    <button class="report-btn report-btn-primary">
+                        <i class="fas fa-sync-alt"></i> Generate New Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <div class="footer-logo">
+                            <div class="footer-logo-icon">🎙️</div>
+                            <h2>ArticuLearn</h2>
+                        </div>
+                        <p class="footer-description">
+                            ArticuLearn is an advanced AI voice assistant designed to help improve your pronunciation, 
+                            voice clarity, and communication skills through personalized exercises and real-time feedback.
+                        </p>
+                        <div class="social-links">
+                            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-section">
+                        <h3 class="footer-heading">Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="gen.html"><i class="fas fa-home"></i> Home</a></li>
+                            <li><a href="gen.html"><i class="fas fa-chart-bar"></i> Dashboard</a></li>
+                            <li><a href="conversation.html"><i class="fas fa-comments"></i> Conversations</a></li>
+                            <li><a href="pronounciation.html"><i class="fas fa-microphone"></i> Pronunciation</a></li>
+                            <li><a href="progress.html"><i class="fas fa-chart-line"></i> Progress Reports</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3 class="footer-heading">Resources</h3>
+                        <ul class="footer-links">
+                            <li><a href="#"><i class="fas fa-book"></i> Documentation</a></li>
+                            <li><a href="#"><i class="fas fa-graduation-cap"></i> Tutorials</a></li>
+                            <li><a href="#"><i class="fas fa-code"></i> API</a></li>
+                            <li><a href="#"><i class="fas fa-headset"></i> Support</a></li>
+                            <li><a href="#"><i class="fas fa-blog"></i> Blog</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3 class="footer-heading">Legal</h3>
+                        <ul class="footer-links">
+                            <li><a href="#"><i class="fas fa-file-contract"></i> Privacy Policy</a></li>
+                            <li><a href="#"><i class="fas fa-file-alt"></i> Terms of Service</a></li>
+                            <li><a href="#"><i class="fas fa-shield-alt"></i> Security</a></li>
+                            <li><a href="#"><i class="fas fa-balance-scale"></i> Compliance</a></li>
+                            <li><a href="#"><i class="fas fa-cookie"></i> Cookie Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 ArticuLearn. All rights reserved. | Designed with ❤️ for better communication</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle Function
+        function toggleTheme(theme) {
+            const body = document.body;
+            const darkBtn = document.querySelector('.theme-toggle .theme-btn:nth-child(1)');
+            const lightBtn = document.querySelector('.theme-toggle .theme-btn:nth-child(2)');
+            
+            if (theme === 'light') {
+                body.classList.add('light-theme');
+                darkBtn.classList.remove('active');
+                lightBtn.classList.add('active');
+            } else {
+                body.classList.remove('light-theme');
+                darkBtn.classList.add('active');
+                lightBtn.classList.remove('active');
+            }
+        }
+
+        // Set current date
+        const currentDate = new Date();
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').textContent = currentDate.toLocaleDateString('en-US', options);
+
+        // Pronunciation Progress Chart
+        const pronunciationCtx = document.getElementById('pronunciationChart').getContext('2d');
+        const pronunciationChart = new Chart(pronunciationCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Pronunciation Score',
+                    data: [65, 70, 68, 75, 80, 85],
+                    borderColor: '#00FFFF',
+                    backgroundColor: 'rgba(0, 255, 255, 0.1)',
+                    borderWidth: 2,
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: '#00FFFF',
+                    pointBorderColor: '#0F172A',
+                    pointBorderWidth: 2,
+                    pointRadius: 4,
+                    pointHoverRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 50,
+                        max: 100,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: 'rgba(255, 255, 255, 0.7)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: 'rgba(255, 255, 255, 0.7)'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Weekly Activity Chart
+        const activityCtx = document.getElementById('activityChart').getContext('2d');
+        const activityChart = new Chart(activityCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Minutes Practiced',
+                    data: [45, 60, 30, 75, 90, 40, 55],
+                    backgroundColor: 'rgba(157, 78, 221, 0.7)',
+                    borderColor: 'rgba(157, 78, 221, 1)',
+                    borderWidth: 1,
+                    borderRadius: 5,
+                    borderSkipped: false,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: 'rgba(255, 255, 255, 0.7)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: 'rgba(255, 255, 255, 0.7)'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Report button functionality
+        document.querySelector('.report-btn-primary').addEventListener('click', function() {
+            alert('Generating new progress report...');
+            // In a real implementation, this would refresh the report data
+        });
+
+        document.querySelector('.report-btn-secondary').addEventListener('click', function() {
+            alert('Downloading PDF report...');
+            // In a real implementation, this would generate and download a PDF
+        });
+
+        // Add glowing effect to active elements periodically
+        setInterval(() => {
+            const glowingElements = document.querySelectorAll('.stat-card, .section-card, .task-item, .report-card');
+            glowingElements.forEach(el => {
+                if (Math.random() > 0.7) {
+                    el.style.boxShadow = '0 0 15px rgba(0, 255, 255, 0.5)';
+                    setTimeout(() => {
+                        el.style.boxShadow = '';
+                    }, 1000);
+                }
+            });
+        }, 3000);
+    </script>
+</body>
+</html>

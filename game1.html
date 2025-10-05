@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoxAI - Tongue Twister Challenge</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --neon-blue: #00FFFF;
+    --purple-magenta: #9D4EDD;
+    --deep-navy: #0F172A;
+    --dark-slate: #1E293B;
+    --white: #F8FAFC;
+    --cyan-glow: #22D3EE;
+    --card-shadow: 0 4px 6px -1px rgba(0,0,0,0.3), 0 2px 4px -1px rgba(0,0,0,0.2);
+    --neon-glow: 0 0 10px rgba(0,255,255,0.7), 0 0 20px rgba(0,255,255,0.5), 0 0 30px rgba(0,255,255,0.3);
+}
+
+/* Global */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--deep-navy);
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.game-card {
+    background-color: var(--dark-slate);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: var(--neon-glow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    border: 1px solid rgba(0,255,255,0.1);
+}
+
+.word {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--neon-blue);
+    text-shadow: var(--neon-glow);
+    text-align: center;
+}
+
+.score {
+    font-size: 1.2rem;
+    color: var(--white);
+}
+
+.btn {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: none;
+    background: linear-gradient(90deg, var(--neon-blue), var(--purple-magenta));
+    color: var(--deep-navy);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: var(--neon-glow);
+}
+
+.btn:hover {
+    box-shadow: 0 0 15px var(--neon-blue), 0 0 25px var(--purple-magenta);
+    transform: scale(1.1);
+}
+</style>
+</head>
+<body>
+
+<div class="game-card">
+    <div class="word" id="twisterToSpeak">Press Start!</div>
+    <button class="btn" id="startBtn">🎤 Start Tongue Twister Challenge</button>
+    <div class="score" id="scoreDisplay">Score: 0</div>
+    <div id="roundDisplay">Round: 0/10</div>
+</div>
+
+<script>
+const tongueTwisters = [
+    "She sells seashells by the seashore",
+    "Peter Piper picked a peck of pickled peppers",
+    "How much wood would a woodchuck chuck",
+    "I scream, you scream, we all scream for ice cream",
+    "Red lorry, yellow lorry",
+    "Fuzzy Wuzzy was a bear",
+    "Unique New York",
+    "Six slippery snails slid slowly seaward",
+    "Betty Botter bought some butter",
+    "Toy boat, toy boat, toy boat"
+];
+
+let score = 0;
+let rounds = 0;
+const totalRounds = 10;
+
+const wordEl = document.getElementById("twisterToSpeak");
+const scoreEl = document.getElementById("scoreDisplay");
+const roundEl = document.getElementById("roundDisplay");
+const startBtn = document.getElementById("startBtn");
+
+function speakTwister(twister) {
+    const utterance = new SpeechSynthesisUtterance(twister);
+    utterance.lang = 'en-GB'; // British accent
+    speechSynthesis.speak(utterance);
+}
+
+function listenAndCheck(targetTwister) {
+    if (!('webkitSpeechRecognition' in window)) {
+        wordEl.textContent = "Speech recognition not supported.";
+        return;
+    }
+    const recognition = new webkitSpeechRecognition();
+    recognition.lang = 'en-GB';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onresult = function(event) {
+        const spoken = event.results[0][0].transcript.toLowerCase();
+        const target = targetTwister.toLowerCase();
+
+        if (spoken === target) {
+            score += 15;
+            wordEl.textContent = "✅ Perfect! (" + spoken + ")";
+        } else {
+            score -= 5;
+            wordEl.textContent = "❌ You said: " + spoken;
+        }
+
+        scoreEl.textContent = "Score: " + score;
+        rounds++;
+        roundEl.textContent = "Round: " + rounds + "/" + totalRounds;
+        setTimeout(nextTwister, 1500);
+    };
+
+    recognition.onerror = function(event) {
+        wordEl.textContent = "Error: " + event.error;
+    };
+
+    recognition.start();
+}
+
+function nextTwister() {
+    if (rounds >= totalRounds) {
+        wordEl.textContent = "🎉 Challenge Complete!";
+        startBtn.disabled = false;
+        return;
+    }
+    const twister = tongueTwisters[Math.floor(Math.random() * tongueTwisters.length)];
+    wordEl.textContent = twister;
+    speakTwister(twister);
+    setTimeout(() => listenAndCheck(twister), 2000);
+}
+
+startBtn.addEventListener("click", () => {
+    startBtn.disabled = true;
+    score = 0;
+    rounds = 0;
+    scoreEl.textContent = "Score: " + score;
+    roundEl.textContent = "Round: " + rounds + "/" + totalRounds;
+    nextTwister();
+});
+</script>
+
+</body>
+</html>
